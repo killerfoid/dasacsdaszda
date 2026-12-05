@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Аня! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive, sans-serif;
+            background: linear-gradient(135deg, #FFD9E1 0%, #F5E6D3 50%, #FFC0CB 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #6B4C4C;
+        }
+
+        /* Декоративный фон с узорами */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 192, 203, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(248, 187, 208, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Контейнер открытки */
+        .card-container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(255, 192, 203, 0.4);
+            position: relative;
+            overflow: visible;
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            color: #FF69B4;
+            text-shadow: 3px 3px 10px rgba(255, 192, 203, 0.6);
+            margin-bottom: 15px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 3px 3px 10px rgba(255, 192, 203, 0.6); }
+            50% { text-shadow: 3px 3px 20px rgba(255, 192, 203, 0.9); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #D4698B;
+            font-weight: 300;
+        }
+
+        /* Основной текст поздравления */
+        .content {
+            line-height: 1.8;
+            font-size: 1.15rem;
+            text-align: center;
+            margin: 30px 0;
+            color: #6B4C4C;
+        }
+
+        .content p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #FF69B4;
+            font-weight: 700;
+        }
+
+        /* Финальная надпись */
+        .final-message {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FF69B4;
+            margin: 40px 0 30px;
+            text-shadow: 2px 2px 8px rgba(255, 192, 203, 0.5);
+        }
+
+        /* Кнопка комплиментов */
+        .compliment-button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .compliment-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 105, 180, 0.6);
+        }
+
+        .compliment-button:active {
+            transform: translateY(0);
+        }
+
+        .compliment-box {
+            text-align: center;
+            min-height: 60px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            color: #D4698B;
+            font-weight: 700;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .compliment-box.show {
+            opacity: 1;
+        }
+
+        /* Котики - реальные картинки */
+        .cat-container {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .cat {
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            pointer-events: all;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 5px 15px rgba(255, 192, 203, 0.6));
+            display: block;
+        }
+
+        .cat:hover {
+            transform: scale(1.15);
+        }
+
+        /* Разные анимации для котиков */
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(-5deg); }
+        }
+
+        @keyframes sway1 {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            50% { transform: translateX(15px) rotate(3deg); }
+        }
+
+        @keyframes sway2 {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            50% { transform: translateX(-15px) rotate(-3deg); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cat-1 { animation: float1 4s ease-in-out infinite; }
+        .cat-2 { animation: float2 3.5s ease-in-out infinite 0.5s; }
+        .cat-3 { animation: sway1 5s ease-in-out infinite; }
+        .cat-4 { animation: float1 4.5s ease-in-out infinite 1s; }
+        .cat-5 { animation: sway2 4s ease-in-out infinite 0.3s; }
+        .cat-6 { animation: breathe 3s ease-in-out infinite; }
+        .cat-7 { animation: float2 5s ease-in-out infinite 0.7s; }
+        .cat-8 { animation: float1 3.8s ease-in-out infinite 0.4s; }
+        .cat-9 { animation: sway1 4.2s ease-in-out infinite 0.6s; }
+        .cat-10 { animation: float2 4.8s ease-in-out infinite 0.9s; }
+
+        /* Всплывающий пузырёк "мяу" */
+        .meow-bubble {
+            position: absolute;
+            background: white;
+            color: #FF69B4;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            pointer-events: none;
+            animation: bubbleFloat 1.5s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes bubbleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                transform: translateY(-40px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.8);
+            }
+        }
+
+        /* Декоративные элементы */
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .star {
+            font-size: 2rem;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        .flower {
+            font-size: 2.5rem;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .content { font-size: 1rem; padding: 0 10px; }
+            .card { padding: 30px 20px; }
+            .cat { width: 70px; height: 70px; }
+            .final-message { font-size: 1.5rem; }
+        }
+
+        /* Уважение к prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы -->
+    <div class="decoration star" style="top: 10%; left: 10%;">✨</div>
+    <div class="decoration star" style="top: 20%; right: 15%;">⭐</div>
+    <div class="decoration star" style="bottom: 15%; left: 20%;">💫</div>
+    <div class="decoration star" style="top: 45%; left: 3%;">🌟</div>
+    <div class="decoration star" style="top: 65%; right: 4%;">✨</div>
+    <div class="decoration star" style="top: 80%; left: 45%;">💫</div>
+    <div class="decoration star" style="top: 35%; right: 3%;">⭐</div>
+    <div class="decoration star" style="top: 55%; left: 48%;">🌟</div>
+    <div class="decoration flower" style="top: 5%; right: 5%;">🌸</div>
+    <div class="decoration flower" style="bottom: 10%; right: 10%;">🌺</div>
+    <div class="decoration flower" style="top: 15%; left: 3%;">🌷</div>
+    <div class="decoration flower" style="bottom: 30%; left: 7%;">🌸</div>
+    <div class="decoration flower" style="top: 50%; right: 6%;">🌺</div>
+    <div class="decoration flower" style="bottom: 5%; left: 35%;">🌷</div>
+    <div class="decoration flower" style="top: 70%; right: 20%;">🌸</div>
+    <div class="decoration" style="top: 30%; left: 5%; font-size: 2rem;">🎀</div>
+    <div class="decoration" style="bottom: 25%; right: 8%; font-size: 2rem;">🎀</div>
+    <div class="decoration" style="top: 8%; left: 30%; font-size: 1.8rem; animation: twinkle 3s ease-in-out infinite;">💗</div>
+    <div class="decoration" style="top: 25%; left: 48%; font-size: 2rem; animation: twinkle 2.5s ease-in-out infinite 0.5s;">💕</div>
+    <div class="decoration" style="bottom: 20%; right: 25%; font-size: 1.8rem; animation: twinkle 3.5s ease-in-out infinite 1s;">💖</div>
+    <div class="decoration" style="top: 60%; left: 15%; font-size: 2rem; animation: twinkle 2s ease-in-out infinite 0.3s;">💝</div>
+    <div class="decoration" style="bottom: 40%; right: 3%; font-size: 1.6rem; animation: twinkle 4s ease-in-out infinite;">💗</div>
+    <div class="decoration" style="top: 42%; left: 55%; font-size: 1.8rem; animation: twinkle 2.8s ease-in-out infinite 1.2s;">💕</div>
+    <div class="decoration" style="bottom: 8%; right: 40%; font-size: 2rem; animation: twinkle 3.2s ease-in-out infinite 0.7s;">💖</div>
+    <div class="decoration" style="top: 75%; left: 55%; font-size: 1.6rem; animation: twinkle 2.2s ease-in-out infinite;">💝</div>
+
+    <!-- Основная открытка -->
+    <div class="card-container">
+        <div class="card">
+            <div class="header">
+                <h1>С Днём Рождения! 🎉</h1>
+                <div class="subtitle">Аня, этот день особенный! ✨</div>
+            </div>
+
+            <div class="content">
+                <p>
+                    <span class="highlight">Ань</span>, с днём рождения! Ты невероятно <span class="highlight">добрая</span>, 
+                    <span class="highlight">красивая</span> и <span class="highlight">умная</span> девочка! 
+                    Каждый день ты делаешь мир вокруг светлее своей искренностью и улыбкой.
+                </p>
+                <p style="font-style: italic; color: #D4698B; font-size: 1.1rem;">
+                    ✨ Оставайся такой же всегда! ✨
+                </p>
+                <p>
+                    <span class="highlight">Анька</span>, ты <span class="highlight">весёлая</span> и <span class="highlight">талантливая</span>! 
+                    С тобой всегда интересно, потому что ты умеешь находить радость в простых вещах 
+                    и делиться ею с окружающими.
+                </p>
+                <p>
+                    <span class="highlight">Ань</span>, ты <span class="highlight">яркая</span> и <span class="highlight">особенная</span>! 
+                    Ты умеешь быть настоящей, дарить тепло и поддержку. 
+                    С тобой легко, весело и по-настоящему хорошо! 🌟
+                </p>
+                <p>
+                    Пусть каждый день приносит тебе море счастья, волшебных моментов, 
+                    исполнения желаний и незабываемых приключений! Ты заслуживаешь всего самого лучшего! 🎈
+                </p>
+            </div>
+
+            <div class="final-message">
+                С днём рождения, котик Анька! 🐱
+            </div>
+
+            <button class="compliment-button" onclick="showCompliment()">Ещё комплимент! 💝</button>
+            <div class="compliment-box" id="complimentBox"></div>
+        </div>
+    </div>
+
+    <!-- Котики (картинки) будут добавлены через JavaScript -->
+
+    <script>
+        // Список комплиментов для Ани
+        const compliments = [
+            "Ань, ты просто лучезарная! ✨",
+            "Анька, у тебя удивительная харизма! 🌟",
+            "Ань, твоя доброта не знает границ! 🌈",
+            "Анька, ты такая светлая душа! ☀️",
+            "Ань, с тобой мир становится ярче! 🎨",
+            "Анька, ты умеешь вдохновлять! 🦋",
+            "Ань, твоя улыбка — это магия! ✨",
+            "Анька, ты невероятно обаятельная! 🤗",
+            "Ань, ты талантливая и креативная! 🎭",
+            "Анька, у тебя золотое сердце! 💛",
+            "Ань, ты умная и интересная! 📚",
+            "Анька, твоя энергия заразительна! ⚡",
+            "Ань, ты такая искренняя! 💫",
+            "Анька, ты просто классная! 🎉",
+            "Ань, ты настоящее вдохновение! 💝"
+        ];
+
+        // Функция показа случайного комплимента
+        function showCompliment() {
+            const box = document.getElementById('complimentBox');
+            const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+            
+            box.classList.remove('show');
+            setTimeout(() => {
+                box.textContent = randomCompliment;
+                box.classList.add('show');
+            }, 100);
+        }
+
+        // Создание SVG котика на двух лапах (вертикально)
+        function createCatSVG(color1, color2, pattern) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', '0 0 200 200');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            
+            // Различные паттерны для групп котиков
+            let additionalElements = '';
+            switch(pattern) {
+                case 'spots':
+                    // Котик с пятнышками
+                    additionalElements = `
+                        <circle cx="70" cy="120" r="8" fill="#FF69B4" opacity="0.6"/>
+                        <circle cx="130" cy="125" r="6" fill="#FF69B4" opacity="0.6"/>
+                        <circle cx="90" cy="140" r="7" fill="#FF69B4" opacity="0.6"/>
+                    `;
+                    break;
+                case 'stripes':
+                    // Котик в полосочку
+                    additionalElements = `
+                        <line x1="80" y1="60" x2="90" y2="50" stroke="#9370DB" stroke-width="3"/>
+                        <line x1="110" y1="60" x2="120" y2="50" stroke="#9370DB" stroke-width="3"/>
+                        <line x1="85" y1="130" x2="95" y2="140" stroke="#9370DB" stroke-width="3"/>
+                        <line x1="105" y1="130" x2="115" y2="140" stroke="#9370DB" stroke-width="3"/>
+                    `;
+                    break;
+                case 'bow':
+                    // Котик с бантиком
+                    additionalElements = `
+                        <path d="M 85 35 L 75 25 L 85 20 L 95 25 Z" fill="#FF1493"/>
+                        <path d="M 95 25 L 105 20 L 115 25 L 105 35 Z" fill="#FF1493"/>
+                        <circle cx="100" cy="27" r="4" fill="#FFD700"/>
+                    `;
+                    break;
+                case 'hearts':
+                    // Котик с сердечками
+                    additionalElements = `
+                        <path d="M 75 125 Q 75 120 80 120 Q 85 120 85 125 Q 85 130 80 135 Q 75 130 75 125 Z" fill="#FF1493" opacity="0.6"/>
+                        <path d="M 115 130 Q 115 125 120 125 Q 125 125 125 130 Q 125 135 120 140 Q 115 135 115 130 Z" fill="#FF1493" opacity="0.6"/>
+                    `;
+                    break;
+                case 'collar':
+                    // Котик с ошейником
+                    additionalElements = `
+                        <ellipse cx="100" cy="105" rx="35" ry="8" fill="none" stroke="#FF1493" stroke-width="4"/>
+                        <circle cx="100" cy="110" r="5" fill="#FFD700"/>
+                    `;
+                    break;
+                case 'fluffy':
+                    // Пушистый котик
+                    additionalElements = `
+                        <circle cx="65" cy="80" r="12" fill="${color1}" opacity="0.4"/>
+                        <circle cx="135" cy="80" r="12" fill="${color1}" opacity="0.4"/>
+                        <circle cx="70" cy="145" r="15" fill="${color1}" opacity="0.4"/>
+                        <circle cx="130" cy="145" r="15" fill="${color1}" opacity="0.4"/>
+                    `;
+                    break;
+            }
+            
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="catGrad${color1.replace('#','')}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:${color1};stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:${color2};stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Тело -->
+                <ellipse cx="100" cy="130" rx="60" ry="50" fill="url(#catGrad${color1.replace('#','')})" stroke="#FF69B4" stroke-width="3"/>
+                <!-- Голова -->
+                <circle cx="100" cy="70" r="45" fill="url(#catGrad${color1.replace('#','')})" stroke="#FF69B4" stroke-width="3"/>
+                <!-- Левое ухо -->
+                <path d="M 70 40 L 60 10 L 85 50 Z" fill="url(#catGrad${color1.replace('#','')})" stroke="#FF69B4" stroke-width="2"/>
+                <!-- Внутреннее левое ухо -->
+                <path d="M 72 42 L 68 20 L 82 48 Z" fill="#FFE4E1"/>
+                <!-- Правое ухо -->
+                <path d="M 130 40 L 140 10 L 115 50 Z" fill="url(#catGrad${color1.replace('#','')})" stroke="#FF69B4" stroke-width="2"/>
+                <!-- Внутреннее правое ухо -->
+                <path d="M 128 42 L 132 20 L 118 48 Z" fill="#FFE4E1"/>
+                <!-- Левый глаз -->
+                <ellipse cx="85" cy="65" rx="8" ry="12" fill="#6B4C4C"/>
+                <ellipse cx="85" cy="62" rx="3" ry="5" fill="white"/>
+                <!-- Правый глаз -->
+                <ellipse cx="115" cy="65" rx="8" ry="12" fill="#6B4C4C"/>
+                <ellipse cx="115" cy="62" rx="3" ry="5" fill="white"/>
+                <!-- Нос -->
+                <path d="M 100 75 L 95 82 L 105 82 Z" fill="#FF69B4"/>
+                <!-- Рот -->
+                <path d="M 100 82 Q 90 90 85 85" stroke="#6B4C4C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M 100 82 Q 110 90 115 85" stroke="#6B4C4C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Усы слева -->
+                <line x1="45" y1="68" x2="75" y2="66" stroke="#6B4C4C" stroke-width="2"/>
+                <line x1="45" y1="75" x2="75" y2="73" stroke="#6B4C4C" stroke-width="2"/>
+                <line x1="45" y1="82" x2="75" y2="80" stroke="#6B4C4C" stroke-width="2"/>
+                <!-- Усы справа -->
+                <line x1="155" y1="68" x2="125" y2="66" stroke="#6B4C4C" stroke-width="2"/>
+                <line x1="155" y1="75" x2="125" y2="73" stroke="#6B4C4C" stroke-width="2"/>
+                <line x1="155" y1="82" x2="125" y2="80" stroke="#6B4C4C" stroke-width="2"/>
+                <!-- Лапки -->
+                <ellipse cx="80" cy="175" rx="12" ry="20" fill="url(#catGrad${color1.replace('#','')})" stroke="#FF69B4" stroke-width="2"/>
+                <ellipse cx="120" cy="175" rx="12" ry="20" fill="url(#catGrad${color1.replace('#','')})" stroke="#FF69B4" stroke-width="2"/>
+                <!-- Подушечки лап -->
+                <ellipse cx="80" cy="180" rx="8" ry="6" fill="#FFB6C1"/>
+                <ellipse cx="120" cy="180" rx="8" ry="6" fill="#FFB6C1"/>
+                <!-- Хвост -->
+                <path d="M 40 130 Q 25 110 30 85" stroke="url(#catGrad${color1.replace('#','')})" stroke-width="22" fill="none" stroke-linecap="round"/>
+                <!-- Пятнышки на животике -->
+                <ellipse cx="100" cy="135" rx="20" ry="15" fill="white" opacity="0.4"/>
+                ${additionalElements}
+            `;
+            
+            return svg;
+        }
+
+        // 6 групп котиков - разные цвета, паттерны и звуки
+        const catGroups = [
+            { 
+                color1: '#FFB6C1', // Ярко-розовый
+                color2: '#FF69B4', 
+                pattern: 'spots',
+                sound: 'звуки/cat-meow_Li0Ycr1.mp3',
+                name: 'Пятнистые розовые'
+            },
+            { 
+                color1: '#E6B8FF', // Сиреневый
+                color2: '#D8A8F5', 
+                pattern: 'stripes',
+                sound: 'звуки/drdonut-meow.mp3',
+                name: 'Полосатые сиреневые'
+            },
+            { 
+                color1: '#FFE4B5', // Персиковый
+                color2: '#FFD4A3', 
+                pattern: 'bow',
+                sound: 'звуки/gary_meow.mp3',
+                name: 'Персиковые с бантиком'
+            },
+            { 
+                color1: '#FFC0CB', // Нежно-розовый
+                color2: '#FFE4E1', 
+                pattern: 'hearts',
+                sound: 'звуки/m-e-o-w.mp3',
+                name: 'Бледно-розовые с сердечками'
+            },
+            { 
+                color1: '#B4E4FF', // Голубой
+                color2: '#A0D8F1', 
+                pattern: 'collar',
+                sound: 'звуки/meow-1.mp3',
+                name: 'Голубые с ошейником'
+            },
+            { 
+                color1: '#FFFACD', // Лимонный
+                color2: '#FFF4B0', 
+                pattern: 'fluffy',
+                sound: 'звуки/meow-3.mp3',
+                name: 'Лимонные пушистые'
+            }
+        ];
+
+        // Позиции для котиков - теперь с указанием группы
+        const catPositions = [
+            { top: '5%', left: '15%', class: 'cat-1', groupIndex: 0 },
+            { top: '5%', left: '25%', class: 'cat-2', groupIndex: 0 },
+            { top: '15%', right: '20%', class: 'cat-3', groupIndex: 1 },
+            { top: '15%', right: '10%', class: 'cat-4', groupIndex: 1 },
+            { top: '50%', left: '5%', class: 'cat-5', groupIndex: 2 },
+            { top: '60%', right: '8%', class: 'cat-6', groupIndex: 3 },
+            { bottom: '10%', left: '12%', class: 'cat-7', groupIndex: 4 },
+            { bottom: '10%', left: '22%', class: 'cat-8', groupIndex: 4 },
+            { bottom: '15%', right: '15%', class: 'cat-9', groupIndex: 5 },
+            { top: '35%', right: '3%', class: 'cat-10', groupIndex: 5 }
+        ];
+
+        // Создание котиков на странице
+        catPositions.forEach((pos, index) => {
+            const container = document.createElement('div');
+            container.className = 'cat-container';
+            Object.assign(container.style, {
+                top: pos.top || 'auto',
+                bottom: pos.bottom || 'auto',
+                left: pos.left || 'auto',
+                right: pos.right || 'auto'
+            });
+
+            const cat = document.createElement('div');
+            cat.className = `cat ${pos.class}`;
+            cat.style.width = '120px';
+            cat.style.height = '120px';
+            
+            const group = catGroups[pos.groupIndex];
+            
+            // Вставляем SVG котика
+            const catSVG = createCatSVG(group.color1, group.color2, group.pattern);
+            cat.appendChild(catSVG);
+            
+            // Обработчик клика на котика - воспроизводит звук группы
+            cat.addEventListener('click', function(e) {
+                // Звук "мяу" из файла группы
+                playMeowFromFile(group.sound);
+                
+                // Анимация подпрыгивания
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 10);
+                
+                // Всплывающий пузырёк
+                const bubble = document.createElement('div');
+                bubble.className = 'meow-bubble';
+                bubble.textContent = 'мяу!';
+                bubble.style.left = '50%';
+                bubble.style.top = '-20px';
+                bubble.style.transform = 'translateX(-50%)';
+                container.appendChild(bubble);
+                
+                // Удаление пузырька после анимации
+                setTimeout(() => bubble.remove(), 1500);
+            });
+
+            container.appendChild(cat);
+            document.body.appendChild(container);
+        });
+
+        // Функция воспроизведения звука из файла
+        function playMeowFromFile(soundFile) {
+            try {
+                const audio = new Audio(soundFile);
+                audio.volume = 0.05;
+                // Приглушить фоновую музыку на время мяу
+                const prevVol = bgAudio ? bgAudio.volume : 0.05;
+                if (bgAudio) bgAudio.volume = Math.max(0.05, prevVol * 0.3);
+                audio.play().catch(err => {
+                    console.log('Не удалось воспроизвести звук:', err);
+                    if (bgAudio) bgAudio.volume = prevVol;
+                    // Если файл не загрузился, используем синтезированный звук
+                    playMeowSynthesized();
+                });
+                audio.addEventListener('ended', () => {
+                    if (bgAudio) bgAudio.volume = prevVol;
+                });
+            } catch (e) {
+                console.log('Ошибка при создании аудио:', e);
+                playMeowSynthesized();
+            }
+        }
+
+        // Функция воспроизведения звука "мяу" через Web Audio API (запасной вариант)
+        function playMeowSynthesized() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                // Настройки для звука "мяу" - делаем громче и дольше
+                oscillator.type = 'triangle'; // Более мягкий звук
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime); // Начинаем выше
+                oscillator.frequency.exponentialRampToValueAtTime(300, audioContext.currentTime + 0.3); // Плавно вниз
+                
+                // Увеличиваем громкость
+                gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.4);
+                
+                console.log('🐱 Мяу!'); // Для отладки
+            } catch (e) {
+                console.log('Audio context not available:', e);
+                // Альтернативный вариант - используем speechSynthesis
+                try {
+                    const utterance = new SpeechSynthesisUtterance('мяу');
+                    utterance.rate = 1.5;
+                    utterance.pitch = 2;
+                    utterance.volume = 0.8;
+                    window.speechSynthesis.speak(utterance);
+                } catch (e2) {
+                    console.log('Speech synthesis not available:', e2);
+                }
+            }
+        }
+
+        // Показать первый комплимент при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(showCompliment, 1000);
+        });
+    </script>
+
+    <!-- ===== ФОНОВЫЙ ПЛЕЕР ===== -->
+    <audio id="bgAudio"></audio>
+
+    <!-- Нижняя панель: надпись + кнопка громкости -->
+    <div id="bottomBar">
+        <div id="playerLabel" onclick="toggleMiniPlayer()">ты моя любимая 🎵</div>
+        <button id="volIcon" onclick="toggleVolSlider(event)" title="Громкость" aria-label="Громкость">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+                <rect x="6" y="13" width="6" height="10" rx="1.5" fill="#e75480"/>
+                <path d="M12 13 L20 7 L20 29 L12 23 Z" fill="#e75480"/>
+                <path d="M23 13.5 C25.5 15.5 25.5 20.5 23 22.5" stroke="#e75480" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M26 10.5 C30 13.5 30 22.5 26 25.5" stroke="#e75480" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Мини-плеер -->
+    <div id="miniPlayer">
+        <div class="mp-artist" id="mpArtist">Evsaule</div>
+        <div class="mp-title" id="mpTitle">Ты моя любимая</div>
+        <div class="mp-controls">
+            <button class="mp-btn" onclick="prevTrack()" title="Предыдущий трек">⏮</button>
+            <button class="mp-btn" id="playPauseBtn" onclick="togglePlayPause()">⏸</button>
+            <button class="mp-btn" onclick="nextTrack()" title="Следующий трек">⏭</button>
+        </div>
+        <!-- Прогресс-бар -->
+        <div class="mp-progress-wrap">
+            <span class="mp-time" id="mpCurrent">0:00</span>
+            <input type="range" class="mp-progress" id="mpProgress" min="0" max="100" value="0" oninput="seekTo(this.value)">
+            <span class="mp-time" id="mpDuration">0:00</span>
+        </div>
+    </div>
+
+    <!-- Слайдер громкости (попап) -->
+    <div id="volPopup">
+        <span style="font-size:11px;color:#b06080;margin-bottom:4px;display:block;">Громкость</span>
+        <input type="range" id="volSlider" min="0" max="100" value="3" oninput="setVolume(this.value)">
+        <span id="volVal" style="font-size:11px;color:#b06080;margin-top:4px;display:block;">3%</span>
+    </div>
+
+
+
+    <style>
+        /* --- Нижняя панель --- */
+        #bottomBar {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        /* --- Надпись-кнопка --- */
+        #playerLabel {
+            font-family: 'Comfortaa', cursive;
+            font-size: 15px;
+            color: #e75480;
+            background: rgba(255,255,255,0.85);
+            border: 2px solid #f8bbd0;
+            border-radius: 20px;
+            padding: 7px 16px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 16px rgba(231,84,128,0.15);
+            user-select: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        #playerLabel:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(231,84,128,0.25);
+        }
+
+        /* --- Мини-плеер --- */
+        #miniPlayer {
+            display: none;
+            position: fixed;
+            bottom: 70px;
+            left: 24px;
+            width: 300px;
+            background: rgba(255,255,255,0.95);
+            border: 2px solid #f8bbd0;
+            border-radius: 20px;
+            padding: 14px 16px 10px;
+            z-index: 9998;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(231,84,128,0.18);
+            font-family: 'Comfortaa', cursive;
+        }
+        #miniPlayer.open { display: block; }
+
+        .mp-title {
+            font-size: 12px;
+            color: #b06080;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mp-artist {
+            font-size: 10px;
+            color: #c48aaa;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-style: italic;
+        }
+
+        .mp-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .mp-btn {
+            background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s;
+            box-shadow: 0 2px 8px rgba(231,84,128,0.2);
+        }
+        .mp-btn:hover { transform: scale(1.1); }
+
+        /* Кнопка громкости */
+        #volIcon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.85);
+            border: 2px solid #f8bbd0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(231,84,128,0.15);
+            transition: transform 0.15s, box-shadow 0.15s;
+            backdrop-filter: blur(6px);
+            flex-shrink: 0;
+        }
+        #volIcon:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(231,84,128,0.25);
+        }
+
+        /* Прогресс-бар */
+        .mp-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mp-time {
+            font-size: 10px;
+            color: #c48aaa;
+            min-width: 30px;
+        }
+        .mp-progress {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: #f8bbd0;
+            outline: none;
+            cursor: pointer;
+        }
+        .mp-progress::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e91e8c;
+            cursor: pointer;
+        }
+
+        /* --- Попап громкости --- */
+        #volPopup {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            background: rgba(255,255,255,0.97);
+            border: 2px solid #f8bbd0;
+            border-radius: 16px;
+            padding: 10px 16px;
+            box-shadow: 0 8px 32px rgba(231,84,128,0.2);
+            flex-direction: column;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        #volPopup.open { display: flex; }
+
+        #volSlider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 130px;
+            height: 6px;
+            border-radius: 3px;
+            background: #f8bbd0;
+            outline: none;
+            cursor: pointer;
+            accent-color: #e91e8c;
+            margin: 4px 0;
+        }
+        #volSlider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #e91e8c;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(233,30,140,0.3);
+        }
+    </style>
+
+    <script>
+        // ===== ПЛЕЙЛИСТ =====
+        const playlist = [
+            { src: 'Evsaule — Ты моя любимая (audset.ru).m4a', artist: 'Evsaule', title: 'Ты моя любимая' },
+            { src: 'кишлак, семьсот семь - болею тобой (speed up).mp3', artist: 'Кишлак', title: 'Семьсот семь' },
+            { src: 'я люблю тебя.mp3', artist: 'emoslut666', title: 'я люблю тебя' },
+            { src: 'я люблю тебя(2 version).mp3', artist: '3g0th2002', title: 'я люблю тебя' },
+            { src: 'Сильнее соли.mp3', artist: 'Кишлак', title: 'Сильнее соли' },
+        ];
+        let currentTrack = 0;
+
+        const bgAudio = document.getElementById('bgAudio');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const mpProgress = document.getElementById('mpProgress');
+        const mpCurrent = document.getElementById('mpCurrent');
+        const mpDuration = document.getElementById('mpDuration');
+        const volSlider = document.getElementById('volSlider');
+        const volPopup = document.getElementById('volPopup');
+        const miniPlayer = document.getElementById('miniPlayer');
+
+        // Загрузить трек по индексу
+        function loadTrack(index, autoplay) {
+            const track = playlist[index];
+            bgAudio.src = track.src;
+            document.getElementById('mpArtist').textContent = track.artist;
+            document.getElementById('mpTitle').textContent = track.title;
+            mpProgress.value = 0;
+            mpCurrent.textContent = '0:00';
+            mpDuration.textContent = '0:00';
+            if (autoplay) {
+                bgAudio.play().then(() => { playPauseBtn.textContent = '⏸'; }).catch(() => {});
+            }
+        }
+
+        // При окончании трека — следующий
+        bgAudio.addEventListener('ended', () => {
+            currentTrack = (currentTrack + 1) % playlist.length;
+            loadTrack(currentTrack, true);
+        });
+
+        // Установить громкость 5% по умолчанию
+        bgAudio.volume = 0.03;
+
+        // Загружаем первый трек
+        loadTrack(0, false);
+
+        // Автозапуск при первом взаимодействии пользователя
+        function startAudio() {
+            bgAudio.play().then(() => {
+                playPauseBtn.textContent = '⏸';
+            }).catch(() => {});
+            document.removeEventListener('click', startAudio);
+            document.removeEventListener('keydown', startAudio);
+        }
+
+        // Пробуем сразу, если браузер разрешит
+        window.addEventListener('load', () => {
+            bgAudio.play().then(() => {
+                playPauseBtn.textContent = '⏸';
+            }).catch(() => {
+                // Автозапуск заблокирован — ждём первого клика
+                document.addEventListener('click', startAudio);
+                document.addEventListener('keydown', startAudio);
+            });
+        });
+
+        // Открыть/закрыть мини-плеер
+        function toggleMiniPlayer() {
+            miniPlayer.classList.toggle('open');
+            if (!miniPlayer.classList.contains('open')) {
+                volPopup.classList.remove('open');
+            }
+        }
+
+        // Пауза / продолжить
+        function togglePlayPause() {
+            if (bgAudio.paused) {
+                bgAudio.play();
+                playPauseBtn.textContent = '⏸';
+            } else {
+                bgAudio.pause();
+                playPauseBtn.textContent = '▶️';
+            }
+        }
+
+        // Следующий трек
+        function nextTrack() {
+            currentTrack = (currentTrack + 1) % playlist.length;
+            loadTrack(currentTrack, true);
+        }
+
+        // Предыдущий трек
+        function prevTrack() {
+            currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
+            loadTrack(currentTrack, true);
+        }
+
+        // Перемотка на ±N секунд
+        function seekTrack(seconds) {
+            bgAudio.currentTime = Math.max(0, Math.min(bgAudio.duration || 0, bgAudio.currentTime + seconds));
+        }
+
+        // Перемотка через прогресс-бар
+        function seekTo(val) {
+            if (bgAudio.duration) {
+                bgAudio.currentTime = (val / 100) * bgAudio.duration;
+            }
+        }
+
+        // Обновление прогресс-бара и времени
+        bgAudio.addEventListener('timeupdate', () => {
+            if (bgAudio.duration) {
+                mpProgress.value = (bgAudio.currentTime / bgAudio.duration) * 100;
+                mpCurrent.textContent = fmtTime(bgAudio.currentTime);
+                mpDuration.textContent = fmtTime(bgAudio.duration);
+            }
+        });
+
+        function fmtTime(s) {
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return m + ':' + (sec < 10 ? '0' : '') + sec;
+        }
+
+        // Громкость
+        function setVolume(val) {
+            bgAudio.volume = val / 100;
+            document.getElementById('volVal').textContent = val + '%';
+        }
+
+        // Показать/скрыть попап громкости рядом с кнопкой
+        function toggleVolSlider(e) {
+            e.stopPropagation();
+            const icon = document.getElementById('volIcon');
+            const rect = icon.getBoundingClientRect();
+            volPopup.style.bottom = (window.innerHeight - rect.top + 8) + 'px';
+            volPopup.style.left = (rect.left - 60) + 'px';
+            volPopup.classList.toggle('open');
+        }
+
+        // Закрыть попап при клике вне него
+        document.addEventListener('click', (e) => {
+            if (!volPopup.contains(e.target) && e.target.id !== 'volIcon') {
+                volPopup.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
